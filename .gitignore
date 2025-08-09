@@ -1,0 +1,5 @@
+.DS_Store
+.env
+vanity_keys.db
+Cargo.lock
+target

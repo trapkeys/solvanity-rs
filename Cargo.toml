@@ -1,0 +1,21 @@
+[package]
+name = "vanity-generator"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "vanity-generator"
+path = "main.rs"
+
+[dependencies]
+ed25519-dalek = { version = "2.1", features = ["rand_core"] }
+rand = "0.8"
+bs58 = "0.5"
+rusqlite = { version = "0.30", features = ["bundled"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
